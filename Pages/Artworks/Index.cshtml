@@ -1,0 +1,50 @@
+@page
+@model ArtGalleryRazorCRUD.Pages.Artworks.IndexModel
+@{
+    ViewData["Title"] = "Online Art Gallery - Artwork Catalog";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">Online Art Gallery - Artwork Catalog</h2>
+        <small class="text-muted">ASP.NET Core Razor Pages &amp; Microsoft SQL Server CRUD (Lab 07)</small>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">+ Add New Artwork</a>
+</div>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Artist Name</th>
+            <th>Medium</th>
+            <th>Dimensions</th>
+            <th>Price (USD)</th>
+            <th>Status</th>
+            <th style="width: 160px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Artworks)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Title</td>
+                <td>@item.ArtistName</td>
+                <td>@item.Medium</td>
+                <td>@item.Dimensions</td>
+                <td>$@item.Price.ToString("F2")</td>
+                <td>
+                    <span class="badge bg-@(item.Status == "AVAILABLE" ? "success" : (item.Status == "RESERVED" ? "warning text-dark" : "secondary"))">
+                        @item.Status
+                    </span>
+                </td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
